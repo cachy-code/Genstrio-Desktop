@@ -82,7 +82,7 @@ jobs:
           releaseDraft: true
 
   android:
-    name: Build Android APK and AAB
+    name: Build Android APK
     needs: release
     runs-on: ubuntu-latest
     steps:
@@ -105,6 +105,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install Android SDK packages
         shell: bash
@@ -138,7 +140,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           mobile: android
-          args: --apk true --aab true
+          args: --apk
           releaseId: ${{ needs.release.outputs.release_id }}
           tagName: ${{ needs.release.outputs.tag_name }}
           releaseDraft: true
