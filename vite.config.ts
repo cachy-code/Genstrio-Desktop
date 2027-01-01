@@ -11,12 +11,15 @@ try {
   // Not a git checkout: the version number alone has to do.
 }
 
-
 export default defineConfig({
   // Relative paths, so the build works from any folder (local server, GitHub Pages).
   base: './',
   define: { __APP_VERSION__: JSON.stringify(version), __APP_COMMIT__: JSON.stringify(commit) },
   worker: { format: 'es' },
+  server: {
+    port: 1420,
+    strictPort: true,
+  },
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
   // The CAD kernel is slow in places, and slower still while the test files run side by side.
   test: { testTimeout: 240_000 },
