@@ -69,6 +69,9 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Generate platform icons
+        run: npx --yes @tauri-apps/cli@^2 icon public/icon.svg
+
       - name: Build and upload desktop bundles
         uses: tauri-apps/tauri-action@v1
         env:
@@ -122,6 +125,9 @@ jobs:
 
       - name: Install frontend dependencies
         run: npm ci --no-audit --no-fund
+
+      - name: Generate application icons
+        run: npx --yes @tauri-apps/cli@^2 icon public/icon.svg
 
       - name: Generate Android project
         run: npx --yes @tauri-apps/cli@^2 android init --ci
